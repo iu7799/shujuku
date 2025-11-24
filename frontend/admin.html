@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>管理员后台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>管理员后台</h2>
+    <button onclick="loadData()">刷新考勤记录</button>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+            <tr>
+                <th>员工ID</th>
+                <th>姓名</th>
+                <th>部门</th>
+                <th>签到时间</th>
+                <th>签退时间</th>
+                <th>状态</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+</div>
+
+<script>
+async function loadData() {
+    const list = await getAttendanceList();
+    const tbody = document.getElementById("tableBody");
+
+    tbody.innerHTML = "";
+
+    list.forEach(row => {
+        tbody.innerHTML += `
+        <tr>
+            <td>${row.EmpId}</td>
+            <td>${row.EmpName}</td>
+            <td>${row.DeptName}</td>
+            <td>${row.CheckIn || ""}</td>
+            <td>${row.CheckOut || ""}</td>
+            <td>${row.Status}</td>
+        </tr>`;
+    });
+}
+
+loadData();
+</script>
+
+</body>
+</html>

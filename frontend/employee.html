@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>员工打卡</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>员工打卡系统</h2>
+
+    <p id="welcome"></p>
+
+    <button onclick="doCheckIn()">上班打卡</button>
+    <button onclick="doCheckOut()">下班打卡</button>
+</div>
+
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+if (!user) window.location.href = "login.html";
+
+document.getElementById("welcome").innerText = "欢迎：" + user.Username;
+
+async function doCheckIn() {
+    const res = await checkIn(user.EmpId);
+    alert(res.message);
+}
+
+async function doCheckOut() {
+    const res = await checkOut(user.EmpId);
+    alert(res.message);
+}
+</script>
+
+</body>
+</html>

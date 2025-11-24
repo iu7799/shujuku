@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>员工考勤系统</title>
+</head>
+<body>
+<h2>员工打卡系统</h2>
+
+<input type="number" id="empId" placeholder="员工ID">
+<button onclick="checkIn()">打卡</button>
+
+<div id="result"></div>
+
+<script>
+function checkIn() {
+    let empId = document.getElementById("empId").value;
+
+    fetch('http://localhost:3000/checkin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ empId: empId })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerHTML =
+            "状态：" + data.status + "<br>时间：" + data.time;
+    });
+}
+</script>
+</body>
+</html>
